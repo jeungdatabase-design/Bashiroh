@@ -407,6 +407,21 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
  #libModal .lib-detail .arabic{width:100%;max-width:none;margin:0;padding:14px 10px;font-size:clamp(25px,7vw,32px);line-height:2}
  #libModal .lib-detail .txt{width:100%;max-width:none;padding:0 2px;font-size:15px;line-height:1.85}
 }
+
+/* Header pustaka ringkas dan seimbang */
+#libModal .lib-head{padding:20px 24px 12px}
+#libModal .lib-head h3{margin:0;line-height:1.12}
+#libModal .lib-tools{margin-top:12px;gap:8px}
+#libModal .lib-count{margin-top:8px}
+@media(max-width:740px){
+ #libModal .lib-head{padding:17px 12px 10px}
+ #libModal .lib-head h3{font-size:clamp(29px,8vw,36px);padding-right:48px}
+ #libModal .lib-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:10px}
+ #libModal .lib-tools #libSearch{grid-column:1/-1;width:100%;min-width:0}
+ #libModal .lib-tools #libFilter{width:100%;min-width:0}
+ #libModal .lib-tools #libAll,#libModal .lib-tools #libDelSel{width:100%;min-width:0;padding:9px 8px;justify-content:center;white-space:nowrap;font-size:12px}
+ #libModal .lib-count{margin-top:7px}
+}
 </style></head><body><main class="wrap"><header class="top"><div class="brand"><div>BASHIROH<small>AI KAJIAN KITAB</small></div></div><div class="top-actions"><span class="sub">بَصِيْرَة · Membaca dengan ilmu</span><div class="dock"><button class="top-btn icon" id="libBtn" type="button" aria-label="Pustaka" title="Pustaka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.2 4.8 7.6 4.3 4.5 4.5v13.6c3.1-.2 5.7.3 7.5 1.7 1.8-1.4 4.4-1.9 7.5-1.7V4.5c-3.1-.2-5.7.3-7.5 1.7Z"/><path d="M12 6.2v13.6"/><path d="M12 10.8l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.8-1.4.8.3-1.5-1.1-1 1.5-.2z" stroke-width="1.1"/></svg></button><button class="top-btn icon solid" id="authBtn" type="button" aria-label="Masuk" title="Masuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="3.6"/><path d="M4.8 20c.5-3.7 3.5-6 7.2-6s6.7 2.3 7.2 6"/></svg></button></div></div></header>
 <section class="hero"><div><div class="ey">MEMBACA · MEMAHAMI · MENGAMALKAN</div><h1>Selami makna,<br><em>temukan hikmah.</em></h1><p>Abadikan satu halaman kitab kuning. Bashiroh membantu membaca teks, memberi syakal, menerjemahkan, dan menguraikan pemahaman serta pelajaran yang dapat diamalkan.</p><div class="chips"><span class="chip">Syakal otomatis</span><span class="chip">Terjemahan lengkap</span><span class="chip">Hikmah &amp; penerapan</span></div></div><div class="art"><b>بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</b></div></section>
 <section class="grid"><article class="panel"><h2>Mulai kajian</h2><div class="sub">Unggah foto halaman kitab yang ingin dipelajari.</div><div class="drop" id="drop"><strong id="prompt"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1 1 0 0 1 9.8 4h4.4a1 1 0 0 1 .8.4L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>Pilih foto halaman kitab</strong><span id="tip">JPG, PNG atau WEBP · Pastikan tulisan jelas</span><img id="preview" class="preview" alt="Pratinjau"><input id="file" type="file" accept="image/*" capture="environment"></div><div class="actions"><button class="btn secondary" id="clear" disabled>Hapus foto</button><button class="btn primary" id="go" disabled>✦ Analisis halaman</button></div><div class="progress-card" id="progressCard" aria-live="polite"><div class="progress-top"><span class="progress-status" id="progressStatus">Menyiapkan halaman kitab…</span><span class="progress-number" id="progressNumber">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-foot"><span>PROSES KAJIAN</span><span id="progressStep">PERSIAPAN</span></div></div><div class="photo-guide" id="photoGuide"><div class="guide-head"><div class="guide-title">Panduan foto terbaik</div><button class="guide-toggle" id="guideToggle" type="button" aria-expanded="true">Sembunyikan</button></div><div class="guide-list" id="guideList"><div class="guide-item"><span class="guide-mark">✧</span><span>Posisikan kamera sejajar tepat di atas halaman.</span></div><div class="guide-item"><span class="guide-mark">✧</span><span>Gunakan cahaya yang terang dan merata, hindari bayangan serta pantulan.</span></div><div class="guide-item"><span class="guide-mark">✧</span><span>Pastikan seluruh teks terlihat jelas, fokus, dan tidak terpotong.</span></div></div></div></article>
@@ -424,7 +439,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 <input class="field" id="saveBab" placeholder="Bab / pembahasan (opsional)" autocomplete="off"><input class="field" id="saveHal" placeholder="Nomor halaman (opsional)" autocomplete="off" inputmode="numeric">
 <button class="btn primary" id="saveGo" type="button">Simpan</button></div></div>
 <div class="modal" id="libModal" role="dialog" aria-modal="true" aria-label="Pustaka"><div class="modal-card wide"><button class="modal-x" data-close="libModal" aria-label="Tutup">×</button>
-<div class="lib-head"><h3>Pustaka Kajian</h3><div class="sub">Semua halaman yang sudah Anda simpan. Pilih beberapa halaman lalu ekspor menjadi ebook.</div>
+<div class="lib-head"><h3>Pustaka Kajian</h3>
 <div class="lib-tools"><input class="field" id="libSearch" type="search" placeholder="Cari kitab, bab, atau isi…"><select class="field" id="libFilter"><option value="">Semua kitab</option></select><button class="copy-btn" id="libAll" type="button">Pilih semua</button><button class="copy-btn danger" id="libDelSel" type="button">Hapus terpilih</button></div>
 <div class="lib-count" id="libCount"></div></div>
 <div class="lib-body" id="libList"></div>
