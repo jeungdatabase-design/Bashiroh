@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "BASHIROH — AI Kajian Kitab",
+  "short_name": "BASHIROH",
+  "description": "Baca, beri harakat, terjemahkan, dan pahami kitab kuning dengan bantuan AI.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#efede4",
+  "theme_color": "#14332b",
+  "icons": [
+    {"src":"/icons/bashiroh.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
