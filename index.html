@@ -209,6 +209,35 @@ button{font-family:inherit}
   .chat-window{right:10px;bottom:88px;width:calc(100vw - 20px);height:min(72dvh,610px);border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* HASIL KAJIAN — bidang lebih lebar, rapat ke tepi */
+.grid{grid-template-columns:minmax(250px,.34fr) minmax(0,1.66fr);gap:0}
+.panel:last-child{padding:clamp(12px,1.35vw,22px) clamp(10px,1.15vw,18px)}
+.panel:last-child>.sub{margin-bottom:4px}
+.result{width:100%;max-width:none;padding-top:6px}
+.result-head{padding:6px 0}
+.section-head{margin-top:22px}
+.arabic{width:100%;max-width:none;padding:18px 16px;margin-top:12px}
+.txt{width:100%;max-width:none;margin-top:12px}
+.premium-divider{margin:24px 0 0}
+.note{margin-top:20px}
+@media(max-width:900px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .panel:last-child{padding:18px 12px}
+}
+@media(max-width:740px){
+ .wrap{padding-left:5px;padding-right:5px}
+ .grid{border-radius:16px}
+ .panel:last-child{padding:15px 8px}
+ .panel:last-child h2,.panel:last-child>.sub{padding-left:3px;padding-right:3px}
+ .result{padding-top:3px}
+ .result-head{padding:4px 0}
+ .section-head{margin-top:18px;padding-bottom:7px}
+ .arabic{padding:16px 11px;margin-top:10px;border-radius:8px 12px 12px 8px}
+ .txt{padding:0 2px;margin-top:10px;line-height:1.9}
+ .premium-divider{margin-top:20px}
+ .note{padding:13px 14px;margin-top:16px}
+}
 </style></head><body><main class="wrap"><header class="top"><div class="brand"><div>BASHIROH<small>AI KAJIAN KITAB</small></div></div><span class="sub">بَصِيْرَة · Membaca dengan ilmu</span></header>
 <section class="hero"><div><div class="ey">MEMBACA · MEMAHAMI · MENGAMALKAN</div><h1>Selami makna,<br><em>temukan hikmah.</em></h1><p>Abadikan satu halaman kitab kuning. Bashiroh membantu membaca teks, memberi syakal, menerjemahkan, dan menguraikan pemahaman serta pelajaran yang dapat diamalkan.</p><div class="chips"><span class="chip">Syakal otomatis</span><span class="chip">Terjemahan lengkap</span><span class="chip">Hikmah &amp; penerapan</span></div></div><div class="art"><b>بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</b></div></section>
 <section class="grid"><article class="panel"><h2>Mulai kajian</h2><div class="sub">Unggah foto halaman kitab yang ingin dipelajari.</div><div class="drop" id="drop"><strong id="prompt"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1 1 0 0 1 9.8 4h4.4a1 1 0 0 1 .8.4L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>Pilih foto halaman kitab</strong><span id="tip">JPG, PNG atau WEBP · Pastikan tulisan jelas</span><img id="preview" class="preview" alt="Pratinjau"><input id="file" type="file" accept="image/*" capture="environment"></div><div class="actions"><button class="btn secondary" id="clear" disabled>Hapus foto</button><button class="btn primary" id="go" disabled>✦ Analisis halaman</button></div><div class="progress-card" id="progressCard" aria-live="polite"><div class="progress-top"><span class="progress-status" id="progressStatus">Menyiapkan halaman kitab…</span><span class="progress-number" id="progressNumber">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-foot"><span>PROSES KAJIAN</span><span id="progressStep">PERSIAPAN</span></div></div><div class="photo-guide" id="photoGuide"><div class="guide-head"><div class="guide-title">Panduan foto terbaik</div><button class="guide-toggle" id="guideToggle" type="button" aria-expanded="true">Sembunyikan</button></div><div class="guide-list" id="guideList"><div class="guide-item"><span class="guide-mark">✧</span><span>Posisikan kamera sejajar tepat di atas halaman.</span></div><div class="guide-item"><span class="guide-mark">✧</span><span>Gunakan cahaya yang terang dan merata, hindari bayangan serta pantulan.</span></div><div class="guide-item"><span class="guide-mark">✧</span><span>Pastikan seluruh teks terlihat jelas, fokus, dan tidak terpotong.</span></div></div></div></article>
