@@ -46,13 +46,13 @@ $("go").onclick=async()=>{if(!selected)return;$("go").disabled=true;beginProgres
 
 let chatBusy=false;
 function escapeHTML(value){return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
-function renderMarkdown(source){const lines=String(source||"").replace(/\\r/g,"").split("\\n");let html="",para=[],list=null;
+function renderMarkdown(source){const lines=String(source||"").replace(/\r/g,"").split("\n");let html="",para=[],list=null;
 const flush=()=>{if(para.length){html+="<p>"+inlineMarkdown(para.join(" "))+"</p>";para=[]}};
 const closeList=()=>{if(list){html+="</"+list+">";list=null}};
-const inlineMarkdown=t=>{let x=escapeHTML(t);x=x.replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<strong>$1</strong>").replace(/\\*(?!\\s)(.+?)(?<!\\s)\\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>");return x};
+const inlineMarkdown=t=>{let x=escapeHTML(t);x=x.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/__(.+?)__/g,"<strong>$1</strong>").replace(/\*(?!\s)(.+?)(?<!\s)\*/g,"<strong>$1</strong>").replace(/`([^`]+)`/g,"<code>$1</code>");return x};
 for(const raw of lines){const line=raw.trim();if(!line){flush();closeList();continue}if(/^[-*_]{3,}$/.test(line)){flush();closeList();html+="<hr>";continue}
-const heading=line.match(/^#{1,4}\\s+(.+)$/);if(heading){flush();closeList();html+="<h3>"+inlineMarkdown(heading[1].replace(/^\\*\\*(.+)\\*\\*$/,"$1"))+"</h3>";continue}
-const bullet=line.match(/^[-•]\\s+(.+)$/);const numbered=line.match(/^\\d+[.)]\\s+(.+)$/);if(bullet||numbered){flush();const tag=bullet?"ul":"ol";if(list!==tag){closeList();list=tag;html+="<"+tag+">"}html+="<li>"+inlineMarkdown((bullet||numbered)[1])+"</li>";continue}
+const heading=line.match(/^#{1,4}\s+(.+)$/);if(heading){flush();closeList();html+="<h3>"+inlineMarkdown(heading[1].replace(/^\*\*(.+)\*\*$/,"$1"))+"</h3>";continue}
+const bullet=line.match(/^[-•]\s+(.+)$/);const numbered=line.match(/^\d+[.)]\s+(.+)$/);if(bullet||numbered){flush();const tag=bullet?"ul":"ol";if(list!==tag){closeList();list=tag;html+="<"+tag+">"}html+="<li>"+inlineMarkdown((bullet||numbered)[1])+"</li>";continue}
 closeList();para.push(line)}
 flush();closeList();return html}
 function addBubble(text,who){const b=document.createElement("div");b.className="chat-bubble "+who;if(who==="bot"){b.classList.add("chat-rich");b.innerHTML=renderMarkdown(text)}else b.textContent=text;const tm=document.createElement("div");tm.className="chat-time";tm.textContent=new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit"}).format(new Date());b.appendChild(tm);$("chatMessages").appendChild(b);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;return b}
