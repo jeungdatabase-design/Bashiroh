@@ -461,7 +461,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 .scan-top>div{flex:1}.scan-top b{display:block;font:600 16px "DM Sans"}.scan-top small{display:block;color:#c6c0ad;font-size:11px;margin-top:4px}
 .scan-top button{width:44px;height:44px;flex-shrink:0;border:1px solid #c9b27c80;border-radius:50%;background:#ffffff12;color:#f3e6c7;font-size:23px;cursor:pointer}
 .scan-stage{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:#000;touch-action:manipulation}
-.scan-stage video,.scan-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.scan-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.scan-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101510}
 .scan-stage img{object-fit:contain;background:#101510}
 .scan-frame{position:absolute;width:min(94%,900px);height: min(88%,1100px);border:1.5px solid #f4e7c2bb;border-radius:5px;box-shadow:0 0 0 999px #00045;pointer-events:none}
 .scan-frame i{position:absolute;width:30px;height:30px;border-color:#e4c989;border-style:solid;filter:drop-shadow(0 1px 3px #000)}
