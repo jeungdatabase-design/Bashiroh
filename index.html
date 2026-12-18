@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14332b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="BASHIROH"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/bashiroh.jpg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/bashiroh.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet"><title>BASHIROH — AI Kajian Kitab</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f2a24"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/bashiroh.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet"><title>BASHIROH — AI Kajian Kitab</title>
 <style>
 :root{
   --g:#14332b;--g2:#24493c;--g3:#356b58;--deep:#0b211b;
@@ -189,6 +189,47 @@ button{font-family:inherit}
 .chat-send:hover:not(:disabled){transform:translateY(-2px)}
 .chat-send:disabled{opacity:.45;cursor:default}
 
+/* Pustaka, akun, ebook */
+.result-head{gap:8px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.top-btn{border:1px solid #d9d1bd;background:#fbf9f3;color:#2d483d;border-radius:99px;padding:10px 18px;font:700 11px "DM Sans";letter-spacing:.3px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.top-btn:hover{background:#f0ebdc;border-color:#b9a77f;box-shadow:0 4px 12px #b49a6822}
+.top-btn.solid{background:linear-gradient(135deg,#2d5948,#14332b);color:#fff4d9;border-color:#0e2a23}
+.top-btn.solid:hover{background:linear-gradient(135deg,#356b58,#1a3d33)}
+.modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:16px;background:#0b211b8c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal.open{display:flex;animation:fade .25s ease}
+.modal-card{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);border:1px solid #d9d4c6;border-radius:22px;padding:30px 28px 26px;box-shadow:var(--sh-lg);animation:rise .4s var(--ease)}
+.modal-card h3{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--g);margin:0 0 6px;letter-spacing:-.3px}
+.modal-x{position:absolute;right:14px;top:14px;width:34px;height:34px;border:0;border-radius:50%;background:#efece1;color:#4a5a50;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:background .2s;z-index:2}
+.modal-x:hover{background:#e4dfcf}
+.field{display:block;width:100%;padding:13px 15px;border:1px solid #ded9cc;border-radius:12px;background:#fffefa;font:14px "DM Sans";color:#293a30;outline:none;margin-top:10px;transition:border-color .2s,box-shadow .2s}
+.field:focus{border-color:#b49a68;box-shadow:0 0 0 4px #b49a6818}
+.modal-card .btn{width:100%;margin-top:12px}
+.who{margin:14px 0 4px;padding:13px 15px;border:1px solid #e1ddcd;border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px;background:#f3f1e8;font-size:13px;color:#3c5046;overflow-wrap:anywhere}
+.modal-card.wide{width:min(1040px,100%);height:min(780px,calc(100dvh - 32px));padding:0;display:flex;flex-direction:column;overflow:hidden}
+.lib-head{padding:26px 30px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fdfcf9,#f8f6ef)}
+.lib-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.lib-tools .field{margin:0;flex:1;min-width:150px;padding:11px 14px}
+.lib-count{font:600 11px "DM Sans";color:#8f764a;letter-spacing:.4px;margin-top:12px}
+.lib-body{flex:1;overflow:auto;padding:14px 30px 20px}
+.lib-item{display:flex;align-items:flex-start;gap:14px;padding:16px 4px;border-bottom:1px solid #e8e4d7}
+.lib-check{padding-top:4px}.lib-check input{width:18px;height:18px;accent-color:#2d5948;cursor:pointer}
+.lib-main{flex:1;min-width:0}
+.lib-title{font:600 19px/1.35 "Cormorant Garamond",Georgia,serif;color:var(--g)}
+.lib-snip{font:13px/1.7 "Lora",Georgia,serif;color:#5d6b62;margin-top:4px;overflow-wrap:anywhere}
+.lib-acts{display:flex;gap:6px;flex-shrink:0}
+.copy-btn.danger{color:#8a3b34;background:#f8efec;border-color:#e5cdc8}
+.copy-btn.danger:hover{background:#f2e1dc;border-color:#d4aaa2}
+.lib-detail{padding:6px 4px 22px 36px;border-bottom:1px solid #e8e4d7}
+.lib-detail .arabic{font-size:clamp(24px,2vw,30px);margin-top:8px}
+.lib-detail .txt{font-size:15.5px;margin-top:8px}
+.lib-sub{font:700 10px "DM Sans";letter-spacing:1.8px;color:#9a7b48;text-transform:uppercase;margin-top:18px}
+.lib-empty{padding:60px 10px;text-align:center;color:#8f988f;font-size:14px}
+.lib-foot{padding:16px 30px 20px;border-top:1px solid var(--line);background:linear-gradient(180deg,#f8f6ef,#f3f0e6);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lib-foot .field{margin:0;flex:1;min-width:160px;padding:11px 14px}
+.lib-foot .btn{margin:0;width:auto;padding:13px 20px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:740px){.modal-card{padding:26px 20px 22px}.lib-head{padding:22px 18px 14px}.lib-body{padding:10px 16px 16px}.lib-foot{padding:14px 16px 16px}.field,.lib-tools .field,.lib-foot .field{font-size:16px}.top-btn{padding:9px 13px}.top-actions{gap:6px}.lib-item{flex-wrap:wrap}.lib-acts{width:100%;padding-left:32px}.lib-detail{padding-left:4px}.lib-foot .btn{width:100%}}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
@@ -210,40 +251,121 @@ button{font-family:inherit}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* HASIL KAJIAN — bidang lebih lebar, rapat ke tepi */
-.grid{grid-template-columns:minmax(250px,.34fr) minmax(0,1.66fr);gap:0}
-.panel:last-child{padding:clamp(12px,1.35vw,22px) clamp(10px,1.15vw,18px)}
-.panel:last-child>.sub{margin-bottom:4px}
-.result{width:100%;max-width:none;padding-top:6px}
-.result-head{padding:6px 0}
-.section-head{margin-top:22px}
-.arabic{width:100%;max-width:none;padding:18px 16px;margin-top:12px}
-.txt{width:100%;max-width:none;margin-top:12px}
-.premium-divider{margin:24px 0 0}
-.note{margin-top:20px}
-@media(max-width:900px){
- .grid{grid-template-columns:minmax(0,1fr)}
- .panel:last-child{padding:18px 12px}
-}
-@media(max-width:740px){
- .wrap{padding-left:5px;padding-right:5px}
- .grid{border-radius:16px}
- .panel:last-child{padding:15px 8px}
- .panel:last-child h2,.panel:last-child>.sub{padding-left:3px;padding-right:3px}
- .result{padding-top:3px}
- .result-head{padding:4px 0}
- .section-head{margin-top:18px;padding-bottom:7px}
- .arabic{padding:16px 11px;margin-top:10px;border-radius:8px 12px 12px 8px}
- .txt{padding:0 2px;margin-top:10px;line-height:1.9}
- .premium-divider{margin-top:20px}
- .note{padding:13px 14px;margin-top:16px}
-}
-</style></head><body><main class="wrap"><header class="top"><div class="brand"><div>BASHIROH<small>AI KAJIAN KITAB</small></div></div><span class="sub">بَصِيْرَة · Membaca dengan ilmu</span></header>
+/* ===== Lapisan premium ===== */
+:root{--gold-grad:linear-gradient(135deg,#8f764a 0%,#d9c797 45%,#a58a58 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#cdc4aa;border-radius:99px;border:3px solid transparent;background-clip:content-box}::-webkit-scrollbar-thumb:hover{background:#b49a68;background-clip:content-box;border:3px solid transparent}
+/* Header */
+.brand{font-size:23px;letter-spacing:6px}
+.brand:before{box-shadow:0 8px 18px #14332b40,inset 0 1px #ffffff40,0 0 0 1px #c9b27c80,0 0 0 4px #f7f6f0}
+.top-btn{border-radius:99px;padding:10px 20px;background:linear-gradient(180deg,#fffefb,#f4f1e6);border:1px solid #d6cbae;box-shadow:0 1px 0 #fff inset,0 3px 10px #14332b0d;letter-spacing:.6px;text-transform:uppercase;font-size:10px}
+.top-btn.solid{background:linear-gradient(135deg,#356b58,#14332b 70%);border:1px solid #0b211b;box-shadow:0 8px 20px #14332b40,inset 0 1px #ffffff2e;color:#f6e7bd}
+.top-btn:hover{transform:translateY(-1px)}
+/* Hero */
+.hero h1{font-size:clamp(46px,6vw,84px);letter-spacing:-1.6px}
+.hero h1 em{background:linear-gradient(110deg,#7d663d 0%,#d6c08a 40%,#a58a58 70%,#7d663d 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:goldflow 7s ease-in-out infinite alternate}
+.hero p{font-size:15.5px;color:#5a6a61}
+.ey{letter-spacing:4px}
+.art{box-shadow:0 40px 90px #0b211b4d,0 8px 20px #0b211b33,inset 0 1px #ffffff26,inset 0 0 80px #0b211b80;border-color:#c9a86b99}
+.art:before{inset:14px;border:1px solid #d6c295a8}
+.art b{background:linear-gradient(180deg,#f7e8c0,#d3b97c 70%,#b99d5e);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 14px #0b211bcc);font-size:clamp(20px,3.1vw,38px)}
+/* Main card */
+.grid{border-radius:32px;border-color:#d9d1b9;box-shadow:0 60px 120px #14332b26,0 14px 34px #14332b14,0 0 0 8px #ffffff59,0 0 0 9px #e6e0cd}
+.panel h2{font-size:clamp(28px,2.1vw,36px);white-space:nowrap;position:relative;padding-bottom:14px}
+.panel h2:after{content:"";position:absolute;left:0;bottom:0;width:46px;height:2px;background:var(--gold-grad);border-radius:2px}
+.drop{border:1.5px dashed #c3b48b;border-radius:20px;background:radial-gradient(circle at 50% -10%,#fffffff2,transparent 65%),repeating-linear-gradient(45deg,#faf8f1,#faf8f1 12px,#f7f4ea 12px,#f7f4ea 24px)}
+.drop:hover{border-color:#b49a68;box-shadow:0 18px 44px #b49a6830,inset 0 0 0 1px #fff}
+#prompt .ico{width:66px;height:66px;box-shadow:0 12px 28px #b49a6833,inset 0 1px #fff,0 0 0 6px #f5efdd,0 0 0 7px #e3d7b6}
+.btn{border-radius:14px;letter-spacing:.6px}
+.primary{background:linear-gradient(135deg,#3f7662 0%,#1a3d33 50%,#0e2a23 100%);border:1px solid #0b211b;box-shadow:0 14px 30px #14332b45,inset 0 1px #ffffff33,inset 0 0 0 1px #c9b27c40;color:#f8e9bf;text-transform:uppercase;font-size:11px;letter-spacing:1.4px}
+.secondary{background:linear-gradient(180deg,#fffefb,#f1eee3);box-shadow:inset 0 1px #fff}
+/* Hasil */
+.arabic{border-radius:6px 20px 20px 6px;border:1px solid #ddd8c4;border-right:4px solid #b49a68;box-shadow:0 14px 36px #14332b10,inset 0 1px #ffffffb3;position:relative;font-size:clamp(32px,2.7vw,42px)}
+.arabic:before{content:"❖";position:absolute;left:16px;top:10px;color:#b49a6866;font-size:16px;direction:ltr}
+.txt{font-size:clamp(16.5px,1.3vw,19px);line-height:2.05}
+.txt p:first-child::first-letter{font:600 2.9em/.85 "Cormorant Garamond",Georgia,serif;float:left;margin:.08em .12em 0 0;color:#8f764a}
+.section-head{margin-top:38px}
+.lbl{letter-spacing:2.6px}
+.note{border-radius:4px 14px 14px 4px;background:linear-gradient(135deg,#f6f3e8,#eeeadb);box-shadow:inset 0 1px #fff}
+.copy-btn{background:linear-gradient(180deg,#fffefb,#f3f0e5);border-color:#d6cbae;box-shadow:inset 0 1px #fff}
+[data-copy-all],#saveBtn{background:linear-gradient(135deg,#356b58,#14332b);color:#f6e7bd;border-color:#0b211b;box-shadow:0 6px 16px #14332b30,inset 0 1px #ffffff2a}
+#saveBtn{background:linear-gradient(135deg,#b8a06d,#8f764a);color:#fffaf0;border-color:#7d663d}
+/* Modal */
+.modal{background:radial-gradient(circle at 50% 30%,#14332b99,#06140fcc);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.modal-card{border-radius:26px;border:1px solid #d6cbae;background:linear-gradient(180deg,#fffefb,#f8f6ee);box-shadow:0 50px 120px #06140f80,0 0 0 6px #ffffff2e;position:relative}
+.modal-card:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#b49a68 25%,#e6d8b0 50%,#b49a68 75%,transparent);z-index:3}
+.modal-card h3{font-size:34px;text-align:left}
+.field{border-radius:14px;border:1px solid #d9d2bd;background:#fffefb;box-shadow:inset 0 1px 3px #14332b0a}
+.field:focus{box-shadow:0 0 0 4px #b49a6822,inset 0 1px 3px #14332b0a}
+.modal-card .btn.primary{padding:16px}
+/* Pustaka */
+.lib-head{background:radial-gradient(circle at 0 0,#f1ecd9,transparent 60%),linear-gradient(180deg,#fdfcf9,#f8f6ef)}
+.lib-body{background:#f6f4ec}
+.lib-item{background:#fffefb;border:1px solid #e5dfcb;border-radius:16px;padding:18px 18px;margin:12px 0;box-shadow:0 2px 6px #14332b08;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
+.lib-item:hover{transform:translateY(-2px);box-shadow:0 14px 34px #14332b14;border-color:#c9b27c}
+.lib-title{font-size:21px}
+.lib-detail{background:#fffefb;border:1px solid #e5dfcb;border-radius:16px;margin:-4px 0 14px;padding:18px 24px 24px}
+.lib-foot{background:linear-gradient(180deg,#f3f0e6,#ece8da)}
+.toast{background:linear-gradient(135deg,#1d4237,#0b211b);border:1px solid #b49a6866;color:#f6e7bd;letter-spacing:.3px;border-radius:99px;padding:14px 26px;box-shadow:0 20px 50px #0b211b55}
+/* Chat */
+.chat-window{border-radius:26px;box-shadow:0 40px 110px #0b211b55,0 0 0 6px #ffffff40}
+.chat-bubble{border-radius:18px}
+.chat-bubble.user{background:linear-gradient(135deg,#356b58,#17382f);box-shadow:0 8px 18px #14332b2e}
+.chat-launch{background:linear-gradient(145deg,#41796a,#0b211b);box-shadow:0 18px 40px #0b211b55,0 0 0 1px #d6c295,0 0 0 7px #b49a681c,inset 0 1px #ffffff40}
+/* Reveal */
+.panel>*{animation:rise .8s var(--ease) both}.panel>*:nth-child(2){animation-delay:.06s}.panel>*:nth-child(3){animation-delay:.12s}.panel>*:nth-child(4){animation-delay:.18s}
+@keyframes goldflow{from{background-position:0 0}to{background-position:100% 0}}
+@media(max-width:740px){.grid{box-shadow:0 30px 70px #14332b20,0 0 0 4px #ffffff59,0 0 0 5px #e6e0cd}.hero h1{font-size:clamp(40px,11vw,56px)}.lib-item{padding:14px}.modal-card h3{font-size:30px}}
+
+.top-btn.icon{width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;position:relative}
+.top-btn.icon svg{width:21px;height:21px;transition:transform .3s var(--ease)}
+.top-btn.icon:hover svg{transform:scale(1.1)}
+.top-btn.icon:not(.solid){color:#8f764a;background:radial-gradient(circle at 30% 20%,#fffefb,#f1ecdc);border-color:#cfc19b;box-shadow:inset 0 1px #fff,0 4px 12px #b49a6824,0 0 0 3px #f7f6f0,0 0 0 4px #e0d6b8}
+.top-btn.icon.solid{color:#f1dfae;box-shadow:0 8px 20px #14332b40,inset 0 1px #ffffff30,0 0 0 3px #f7f6f0,0 0 0 4px #c9b27c}
+.top-btn.icon.on:after{content:"";position:absolute;right:1px;top:1px;width:11px;height:11px;border-radius:50%;background:#8fd1a6;border:2px solid #14332b}
+@media(max-width:740px){.top-btn.icon{width:42px;height:42px}}
+
+.top-actions{gap:18px}
+.top .sub{padding-right:18px;border-right:1px solid #d9cfb2;line-height:1.2}
+.dock{display:flex;align-items:center;padding:4px;border-radius:99px;background:linear-gradient(180deg,#fffefb,#f1ecdc);border:1px solid #d3c6a2;box-shadow:inset 0 1px #fff,0 8px 22px #14332b14}
+.dock .top-btn.icon,.dock .top-btn.icon:not(.solid),.dock .top-btn.icon.solid{width:44px;height:44px;border:0;box-shadow:none;background:transparent;color:#7d663d;border-radius:50%}
+.dock .top-btn.icon.solid{color:#f1dfae;background:linear-gradient(135deg,#356b58,#14332b);box-shadow:0 6px 14px #14332b40,inset 0 1px #ffffff2e}
+.dock .top-btn.icon:not(.solid):hover{background:#f3ecd6}
+.dock .top-btn.icon:hover{transform:none}
+.dock .top-btn.icon.on:after{right:3px;top:3px}
+@media(max-width:740px){.top-actions{gap:8px}.dock .top-btn.icon,.dock .top-btn.icon:not(.solid),.dock .top-btn.icon.solid{width:40px;height:40px}}
+
+/* Hasil selebar layar */
+.grid{margin-left:calc(4px - clamp(10px,1.4vw,24px));margin-right:calc(4px - clamp(10px,1.4vw,24px));grid-template-columns:minmax(280px,.3fr) minmax(0,1.7fr);border-radius:22px;box-shadow:0 40px 90px #14332b22,0 10px 26px #14332b12,0 0 0 3px #ffffff59,0 0 0 4px #e6e0cd}
+.panel:last-child{padding-left:clamp(14px,1.6vw,30px);padding-right:clamp(14px,1.6vw,30px)}
+.panel:first-child{padding-left:clamp(18px,1.8vw,32px);padding-right:clamp(18px,1.8vw,32px)}
+.foot{margin-left:12px;margin-right:12px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:740px){.grid{border-radius:18px}.panel,.panel:last-child,.panel:first-child{padding:22px 14px}}
+.actions{flex-direction:column-reverse}.actions .btn{width:100%}
+</style></head><body><main class="wrap"><header class="top"><div class="brand"><div>BASHIROH<small>AI KAJIAN KITAB</small></div></div><div class="top-actions"><span class="sub">بَصِيْرَة · Membaca dengan ilmu</span><div class="dock"><button class="top-btn icon" id="libBtn" type="button" aria-label="Pustaka" title="Pustaka"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.2 4.8 7.6 4.3 4.5 4.5v13.6c3.1-.2 5.7.3 7.5 1.7 1.8-1.4 4.4-1.9 7.5-1.7V4.5c-3.1-.2-5.7.3-7.5 1.7Z"/><path d="M12 6.2v13.6"/><path d="M12 10.8l.7 1.4 1.5.2-1.1 1 .3 1.5-1.4-.8-1.4.8.3-1.5-1.1-1 1.5-.2z" stroke-width="1.1"/></svg></button><button class="top-btn icon solid" id="authBtn" type="button" aria-label="Masuk" title="Masuk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.6" r="3.6"/><path d="M4.8 20c.5-3.7 3.5-6 7.2-6s6.7 2.3 7.2 6"/></svg></button></div></div></header>
 <section class="hero"><div><div class="ey">MEMBACA · MEMAHAMI · MENGAMALKAN</div><h1>Selami makna,<br><em>temukan hikmah.</em></h1><p>Abadikan satu halaman kitab kuning. Bashiroh membantu membaca teks, memberi syakal, menerjemahkan, dan menguraikan pemahaman serta pelajaran yang dapat diamalkan.</p><div class="chips"><span class="chip">Syakal otomatis</span><span class="chip">Terjemahan lengkap</span><span class="chip">Hikmah &amp; penerapan</span></div></div><div class="art"><b>بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</b></div></section>
 <section class="grid"><article class="panel"><h2>Mulai kajian</h2><div class="sub">Unggah foto halaman kitab yang ingin dipelajari.</div><div class="drop" id="drop"><strong id="prompt"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.2-1.8A1 1 0 0 1 9.8 4h4.4a1 1 0 0 1 .8.4L16.2 6h1.3A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>Pilih foto halaman kitab</strong><span id="tip">JPG, PNG atau WEBP · Pastikan tulisan jelas</span><img id="preview" class="preview" alt="Pratinjau"><input id="file" type="file" accept="image/*" capture="environment"></div><div class="actions"><button class="btn secondary" id="clear" disabled>Hapus foto</button><button class="btn primary" id="go" disabled>✦ Analisis halaman</button></div><div class="progress-card" id="progressCard" aria-live="polite"><div class="progress-top"><span class="progress-status" id="progressStatus">Menyiapkan halaman kitab…</span><span class="progress-number" id="progressNumber">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="progress-foot"><span>PROSES KAJIAN</span><span id="progressStep">PERSIAPAN</span></div></div><div class="photo-guide" id="photoGuide"><div class="guide-head"><div class="guide-title">Panduan foto terbaik</div><button class="guide-toggle" id="guideToggle" type="button" aria-expanded="true">Sembunyikan</button></div><div class="guide-list" id="guideList"><div class="guide-item"><span class="guide-mark">✧</span><span>Posisikan kamera sejajar tepat di atas halaman.</span></div><div class="guide-item"><span class="guide-mark">✧</span><span>Gunakan cahaya yang terang dan merata, hindari bayangan serta pantulan.</span></div><div class="guide-item"><span class="guide-mark">✧</span><span>Pastikan seluruh teks terlihat jelas, fokus, dan tidak terpotong.</span></div></div></div></article>
-<article class="panel"><h2>Hasil pemahaman</h2><div class="sub">Terjemahan dan penjelasan disajikan bertahap.</div><div class="empty" id="empty">۞<br>Hasil kajian akan tampil di sini.</div><div class="result" id="result"><div class="result-head"><button class="copy-btn" data-copy-all>Salin semua hasil</button></div><div class="section-head"><div class="lbl">TEKS ARAB BERHARAKAT</div><button class="copy-btn" data-copy="vocalized">Salin</button></div><div class="arabic" id="vocalized"></div><div class="section-head"><div class="lbl">01 — TERJEMAHAN LENGKAP</div><button class="copy-btn" data-copy="translation">Salin</button></div><div class="txt" id="translation"></div><div class="premium-divider" aria-hidden="true"><span>✧</span></div><div class="section-head"><div class="lbl">02 — PENJELASAN MENDALAM</div><button class="copy-btn" data-copy="explanation">Salin</button></div><div class="txt" id="explanation"></div><div class="premium-divider" aria-hidden="true"><span>✧</span></div><div class="section-head"><div class="lbl">03 — HIKMAH & PENERAPAN</div><button class="copy-btn" data-copy="lessons">Salin</button></div><div class="txt" id="lessons"></div><div class="note" id="cautions"></div></div></article></section>
+<article class="panel"><h2>Hasil pemahaman</h2><div class="sub">Terjemahan dan penjelasan disajikan bertahap.</div><div class="empty" id="empty">۞<br>Hasil kajian akan tampil di sini.</div><div class="result" id="result"><div class="result-head"><button class="copy-btn" id="saveBtn" type="button">＋ Simpan ke Pustaka</button><button class="copy-btn" data-copy-all>Salin semua hasil</button></div><div class="section-head"><div class="lbl">TEKS ARAB BERHARAKAT</div><button class="copy-btn" data-copy="vocalized">Salin</button></div><div class="arabic" id="vocalized"></div><div class="section-head"><div class="lbl">01 — TERJEMAHAN LENGKAP</div><button class="copy-btn" data-copy="translation">Salin</button></div><div class="txt" id="translation"></div><div class="premium-divider" aria-hidden="true"><span>✧</span></div><div class="section-head"><div class="lbl">02 — PENJELASAN MENDALAM</div><button class="copy-btn" data-copy="explanation">Salin</button></div><div class="txt" id="explanation"></div><div class="premium-divider" aria-hidden="true"><span>✧</span></div><div class="section-head"><div class="lbl">03 — HIKMAH & PENERAPAN</div><button class="copy-btn" data-copy="lessons">Salin</button></div><div class="txt" id="lessons"></div><div class="note" id="cautions"></div></div></article></section>
 <footer class="foot"><b>وَاللّٰهُ أَعْلَمُ</b>Bashiroh membantu proses belajar. Untuk hal penting, tetap rujuk guru atau ustaz pembimbing Anda.</footer>
 </main><div class="toast" id="toast"></div>
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-label="Akun"><div class="modal-card"><button class="modal-x" data-close="authModal" aria-label="Tutup">×</button>
+<div id="authForm"><h3>Masuk ke Pustaka</h3><div class="sub">Masuk agar hasil kajian tersimpan aman dan hanya bisa dilihat oleh Anda.</div>
+<input class="field" id="authEmail" type="email" placeholder="Email" autocomplete="email"><input class="field" id="authPass" type="password" placeholder="Kata sandi (minimal 6 karakter)" autocomplete="current-password">
+<button class="btn primary" id="authIn" type="button">Masuk</button><button class="btn secondary" id="authUp" type="button">Daftar akun baru</button></div>
+<div id="authInfo" style="display:none"><h3>Akun Anda</h3><div class="who" id="authWho"></div><button class="btn secondary" id="authOut" type="button">Keluar</button></div></div></div>
+<div class="modal" id="saveModal" role="dialog" aria-modal="true" aria-label="Simpan ke Pustaka"><div class="modal-card"><button class="modal-x" data-close="saveModal" aria-label="Tutup">×</button>
+<h3>Simpan ke Pustaka</h3><div class="sub">Beri keterangan agar mudah disusun menjadi ebook.</div>
+<input class="field" id="saveKitab" list="kitabList" placeholder="Nama kitab (wajib)" autocomplete="off"><datalist id="kitabList"></datalist>
+<input class="field" id="saveBab" placeholder="Bab / pembahasan (opsional)" autocomplete="off"><input class="field" id="saveHal" placeholder="Nomor halaman (opsional)" autocomplete="off" inputmode="numeric">
+<button class="btn primary" id="saveGo" type="button">Simpan</button></div></div>
+<div class="modal" id="libModal" role="dialog" aria-modal="true" aria-label="Pustaka"><div class="modal-card wide"><button class="modal-x" data-close="libModal" aria-label="Tutup">×</button>
+<div class="lib-head"><h3>Pustaka Kajian</h3><div class="sub">Semua halaman yang sudah Anda simpan. Pilih beberapa halaman lalu ekspor menjadi ebook.</div>
+<div class="lib-tools"><input class="field" id="libSearch" type="search" placeholder="Cari kitab, bab, atau isi…"><select class="field" id="libFilter"><option value="">Semua kitab</option></select><button class="copy-btn" id="libAll" type="button">Pilih semua</button><button class="copy-btn danger" id="libDelSel" type="button">Hapus terpilih</button></div>
+<div class="lib-count" id="libCount"></div></div>
+<div class="lib-body" id="libList"></div>
+<div class="lib-foot"><input class="field" id="ebTitle" placeholder="Judul ebook"><input class="field" id="ebBy" placeholder="Disusun oleh"><button class="btn primary" id="ebGo" type="button">Ekspor Ebook PDF</button></div></div></div>
 <button class="chat-launch" id="chatLaunch" aria-label="Tanyakan lebih lanjut" title="Tanyakan lebih lanjut">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-2 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></button>
 <section class="chat-window" id="chatWindow" aria-label="Tanya Bashiroh">
@@ -282,4 +404,64 @@ $("chatClose").onclick=()=>$("chatWindow").classList.remove("open");
 $("chatForm").onsubmit=async e=>{e.preventDefault();const q=$("chatInput").value.trim();if(!q||chatBusy)return;if(!lastImage)return toast("Analisis foto kitab terlebih dahulu.");chatBusy=true;$("chatSend").disabled=true;$("chatInput").value="";addBubble(q,"user");const typing=document.createElement("div");typing.className="chat-bubble bot chat-typing";typing.innerHTML="<i></i><i></i><i></i>";$("chatMessages").appendChild(typing);$("chatMessages").scrollTop=$("chatMessages").scrollHeight;try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:lastImage,question:q})});const d=await r.json();if(!r.ok)throw Error(d.error||"Belum dapat menjawab.");typing.remove();addBubble(d.answer||"Belum ada jawaban.","bot")}catch(err){typing.remove();addBubble(err.message||"Terjadi kendala. Silakan coba kembali.","bot")}finally{chatBusy=false;$("chatSend").disabled=false;$("chatInput").focus()}};
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("chatForm").requestSubmit()}});
 
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== Pustaka, akun, dan ebook (Supabase) ===== */
+const SB_URL="https://mrhpzwyiscmdywyscvfi.supabase.co",SB_KEY="sb_publishable_aX-MYTTlFq3Z4QYe2yyuKw_hGiQcGEL",TBL="pustaka_kajian";
+let sb=null,session=null,libItems=[],libSel=new Set();
+try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+const openM=id=>$(id).classList.add("open"),closeM=id=>$(id).classList.remove("open");
+document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c){closeM(c.dataset.close);return}if(e.target.classList&&e.target.classList.contains("modal"))e.target.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"))});
+function renderAuth(){const on=!!session;$("authBtn").title=$("authBtn").ariaLabel=on?"Akun":"Masuk";$("authBtn").classList.toggle("on",on);$("authForm").style.display=on?"none":"block";$("authInfo").style.display=on?"block":"none";if(on)$("authWho").textContent="Masuk sebagai "+session.user.email}
+if(sb){sb.auth.getSession().then(({data})=>{session=data.session;renderAuth()});sb.auth.onAuthStateChange((_e,s)=>{session=s;renderAuth();if(!s){libItems=[];libSel.clear()}})}
+function needSb(){if(!sb){toast("Koneksi ke Supabase belum siap. Muat ulang halaman.");return false}return true}
+function requireAuth(){if(!needSb())return false;if(!session){toast("Masuk dulu untuk memakai Pustaka.");openM("authModal");return false}return true}
+async function doAuth(mode){if(!needSb())return;const email=$("authEmail").value.trim(),password=$("authPass").value;if(!email||password.length<6)return toast("Isi email dan kata sandi (minimal 6 karakter).");$("authIn").disabled=$("authUp").disabled=true;try{const {data,error}=mode==="in"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});if(error)throw error;if(mode==="up"&&data.user&&data.user.identities&&data.user.identities.length===0){toast("Email sudah terdaftar. Silakan klik Masuk.");return}if(mode==="up"&&!data.session){toast("Pendaftaran berhasil. Cek email (juga folder Spam) untuk konfirmasi, lalu klik Masuk.");return}$("authPass").value="";closeM("authModal");toast("Berhasil masuk.")}catch(e){const m=String(e.message||"");toast(/not confirmed/i.test(m)?"Email belum dikonfirmasi. Buka tautan di email Anda, lalu masuk lagi.":/invalid login/i.test(m)?"Email atau kata sandi salah. Jika belum punya akun, klik Daftar akun baru.":/already registered/i.test(m)?"Email sudah terdaftar. Silakan klik Masuk.":/rate limit/i.test(m)?"Terlalu banyak percobaan. Tunggu beberapa menit lalu coba lagi.":m||"Gagal masuk.")}finally{$("authIn").disabled=$("authUp").disabled=false}}
+$("authIn").onclick=()=>doAuth("in");$("authUp").onclick=()=>doAuth("up");
+$("authOut").onclick=async()=>{if(sb)await sb.auth.signOut();closeM("authModal");toast("Anda telah keluar.")};
+$("authBtn").onclick=()=>{if(!needSb())return;renderAuth();openM("authModal")};
+
+function sortItems(a){return a.slice().sort((x,y)=>x.kitab.localeCompare(y.kitab,"id")||(parseFloat(x.halaman)-parseFloat(y.halaman))||(new Date(x.created_at)-new Date(y.created_at)))}
+function fillKitabList(){const ks=[...new Set(libItems.map(i=>i.kitab))];$("kitabList").innerHTML=ks.map(k=>'<option value="'+escapeHTML(k)+'">').join("");const cur=$("libFilter").value;$("libFilter").innerHTML='<option value="">Semua kitab</option>'+ks.map(k=>'<option value="'+escapeHTML(k)+'">'+escapeHTML(k)+'</option>').join("");if(ks.includes(cur))$("libFilter").value=cur}
+async function loadLibrary(){if(!sb||!session)return false;const {data,error}=await sb.from(TBL).select("*").order("created_at",{ascending:true}).limit(1000);if(error){toast(error.message);return false}libItems=data||[];fillKitabList();return true}
+function filtered(){const q=$("libSearch").value.trim().toLowerCase(),k=$("libFilter").value;return sortItems(libItems.filter(i=>(!k||i.kitab===k)&&(!q||[i.kitab,i.bab,i.halaman,i.translation,i.arabic,i.explanation].join(" ").toLowerCase().includes(q))))}
+function updCount(){const n=filtered().length;$("libCount").textContent=n+" halaman"+(libSel.size?" · "+libSel.size+" dipilih":"")}
+function renderLib(){const items=filtered();updCount();$("libList").innerHTML=items.length?items.map(i=>'<div class="lib-item"><label class="lib-check"><input type="checkbox" data-sel="'+i.id+'"'+(libSel.has(i.id)?" checked":"")+'></label><div class="lib-main"><div class="lib-title">'+escapeHTML(i.kitab)+(i.bab?" · "+escapeHTML(i.bab):"")+(i.halaman?" · Hal. "+escapeHTML(i.halaman):"")+'</div><div class="lib-snip">'+escapeHTML((i.translation||"").slice(0,170))+((i.translation||"").length>170?"…":"")+'</div></div><div class="lib-acts"><button class="copy-btn" data-view="'+i.id+'" type="button">Lihat</button><button class="copy-btn danger" data-del="'+i.id+'" type="button">Hapus</button></div></div>').join(""):'<div class="lib-empty">Belum ada halaman yang cocok. Simpan hasil kajian dengan tombol “Simpan ke Pustaka”.</div>'}
+$("libBtn").onclick=async()=>{if(!requireAuth())return;openM("libModal");$("libList").innerHTML='<div class="lib-empty">Memuat Pustaka…</div>';await loadLibrary();renderLib()};
+$("libSearch").oninput=renderLib;$("libFilter").onchange=renderLib;
+$("libAll").onclick=()=>{const items=filtered(),all=items.length&&items.every(i=>libSel.has(i.id));items.forEach(i=>all?libSel.delete(i.id):libSel.add(i.id));$("libAll").textContent=all?"Pilih semua":"Batal pilih";renderLib()};
+$("libList").addEventListener("change",e=>{const s=e.target.closest("[data-sel]");if(!s)return;s.checked?libSel.add(s.dataset.sel):libSel.delete(s.dataset.sel);updCount()});
+$("libList").addEventListener("click",async e=>{const v=e.target.closest("[data-view]"),d=e.target.closest("[data-del]");
+if(v){const it=libItems.find(x=>x.id===v.dataset.view),row=v.closest(".lib-item"),nx=row.nextElementSibling;if(nx&&nx.classList.contains("lib-detail")){nx.remove();v.textContent="Lihat";return}const names={translation:"Terjemahan",explanation:"Penjelasan",lessons:"Hikmah & penerapan",cautions:"Catatan"};const det=document.createElement("div");det.className="lib-detail";det.innerHTML=(it.arabic?'<div class="arabic">'+paragraphs(it.arabic,true)+'</div>':"")+Object.keys(names).map(k=>it[k]?'<div class="lib-sub">'+names[k]+'</div><div class="txt">'+paragraphs(it[k])+'</div>':"").join("");row.after(det);v.textContent="Tutup";return}
+if(d){if(!confirm("Hapus halaman ini dari Pustaka?"))return;const {error}=await sb.from(TBL).delete().eq("id",d.dataset.del);if(error)return toast(error.message);libItems=libItems.filter(x=>x.id!==d.dataset.del);libSel.delete(d.dataset.del);fillKitabList();renderLib();toast("Halaman dihapus.")}});
+$("libDelSel").onclick=async()=>{if(!libSel.size)return toast("Pilih halaman yang ingin dihapus.");if(!confirm("Hapus "+libSel.size+" halaman terpilih dari Pustaka?"))return;const ids=[...libSel];const {error}=await sb.from(TBL).delete().in("id",ids);if(error)return toast(error.message);libItems=libItems.filter(x=>!libSel.has(x.id));libSel.clear();fillKitabList();renderLib();toast("Halaman terpilih dihapus.")};
+
+$("saveBtn").onclick=async()=>{if(!requireAuth())return;try{const k=localStorage.getItem("bashiroh_last_kitab");if(k&&!$("saveKitab").value)$("saveKitab").value=k}catch(e){}openM("saveModal");loadLibrary()};
+$("saveGo").onclick=async()=>{const row={kitab:$("saveKitab").value.trim(),bab:$("saveBab").value.trim(),halaman:$("saveHal").value.trim(),arabic:$("vocalized").innerText.trim(),translation:$("translation").innerText.trim(),explanation:$("explanation").innerText.trim(),lessons:$("lessons").innerText.trim(),cautions:$("cautions").innerText.trim()};if(!row.kitab)return toast("Isi nama kitab terlebih dahulu.");if(!row.arabic&&!row.translation)return toast("Belum ada hasil kajian untuk disimpan.");$("saveGo").disabled=true;try{const {error}=await sb.from(TBL).insert(row);if(error)throw error;try{localStorage.setItem("bashiroh_last_kitab",row.kitab)}catch(e){}$("saveBab").value=$("saveHal").value="";closeM("saveModal");toast("Tersimpan di Pustaka.");loadLibrary()}catch(e){toast(e.message||"Gagal menyimpan.")}finally{$("saveGo").disabled=false}};
+
+const EB_CSS=`@page{size:A4;margin:24mm 22mm 26mm;@bottom-center{content:"✦  " counter(page) "  ✦";font:8.5pt Georgia,serif;color:#a1814a;letter-spacing:2px}}@page cover{margin:0;@bottom-center{content:none}}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#dcd8c9;color:#2b3a32;font:11pt/1.9 "Lora",Georgia,serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 22px;background:#0b211b;color:#f4ead0;font:13px "DM Sans",sans-serif;box-shadow:0 6px 24px #0b211b55}.bar button{border:0;border-radius:99px;padding:11px 24px;font:700 11px "DM Sans";letter-spacing:1.2px;text-transform:uppercase;background:linear-gradient(135deg,#e6d8b0,#b49a68);color:#0e2a23;cursor:pointer}
+.book{max-width:210mm;margin:24px auto;background:#fffefb;box-shadow:0 30px 80px #0b211b40}.pad{padding:0 22mm}
+.cover{page:cover;break-after:page;min-height:297mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#ecd9ad;position:relative;padding:40mm 30mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23d4bd8c' stroke-opacity='.11'%3E%3Cpath d='M30 4l7.8 18.2L56 30l-18.2 7.8L30 56l-7.8-18.2L4 30l18.2-7.8z'/%3E%3Cpath d='M30 14l5 11 11 5-11 5-5 11-5-11-11-5 11-5z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 30% 18%,#356b58,#123b30 42%,#071812)}
+.cover:before{content:"";position:absolute;inset:11mm;border:1.5px solid #c9a86b}.cover:after{content:"";position:absolute;inset:15mm;border:.6pt solid #c9a86b88}
+.cover .bsm{font:700 27pt/1.9 "Amiri",serif;margin-bottom:16mm;color:#ecd9ad}.cover .orn{color:#c9b27c;font-size:15pt;letter-spacing:12px}
+.cover .rule{width:46mm;height:1px;margin:9mm auto;background:linear-gradient(90deg,transparent,#c9b27c,transparent)}
+.cover h1{font:600 40pt/1.12 "Cormorant Garamond",Georgia,serif;margin:2mm 0;letter-spacing:-.5px;color:#f4e6c0}
+.cover .by{font:11pt "DM Sans",sans-serif;letter-spacing:5px;text-transform:uppercase;color:#d8c59a}.cover .ft{position:absolute;bottom:25mm;left:0;right:0;font:8pt "DM Sans",sans-serif;letter-spacing:3px;color:#b9a97f}
+.tocp{break-after:page;padding:10mm 0}.tocp h2{font:600 30pt "Cormorant Garamond",Georgia,serif;color:#14332b;margin:0 0 3mm;text-align:center}.tocp .orn{text-align:center;color:#b49a68;margin-bottom:9mm;letter-spacing:8px}.tocp ol{margin:0;padding:0;list-style:none;counter-reset:n}.tocp li{counter-increment:n;padding:8px 0;border-bottom:1px dotted #c9bc98;font-size:10.5pt}.tocp li:before{content:counter(n,decimal-leading-zero) "   ";color:#a1814a;font:700 9pt "DM Sans",sans-serif;letter-spacing:1px}.tocp a{color:#2b3a32;text-decoration:none}
+.kajian{break-before:page;position:relative}.kajian:first-of-type{break-before:auto}.meta{font:700 8pt "DM Sans",sans-serif;letter-spacing:3.5px;text-transform:uppercase;color:#a1814a;text-align:center}.kajian h2{font:600 30pt/1.15 "Cormorant Garamond",Georgia,serif;color:#14332b;margin:3mm 0 2mm;text-align:center}.kajian .orn{color:#b49a68;margin:0 0 9mm;text-align:center;letter-spacing:8px}
+.kajian h3{font:700 8pt "DM Sans",sans-serif;letter-spacing:2.6px;text-transform:uppercase;color:#a1814a;margin:9mm 0 4mm;display:flex;align-items:center;gap:4mm}.kajian h3:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#c9b27c,transparent)}
+.ar{direction:rtl;text-align:justify;font:400 21pt/2.25 "Amiri","Noto Naskh Arabic",serif;color:#1b3027;padding:6mm 7mm;background:#f5f3ea;border:.6pt solid #e0d9c0;border-right:2.5pt solid #b49a68;border-radius:2px 10px 10px 2px}.ar p{margin:0 0 4mm}
+.tx p{margin:0 0 4.2mm;text-align:justify;hyphens:auto}.tx p:first-child::first-letter{font:600 2.8em/.85 "Cormorant Garamond",Georgia,serif;float:left;margin:1mm 2mm 0 0;color:#8f764a}.cat{font-size:9.5pt;background:#f5f3ea;padding:4.5mm 6mm;border-left:2.5pt solid #b49a68;margin-top:9mm;border-radius:0 8px 8px 0}
+@media print{body{background:#fff}.bar{display:none}.book{margin:0;max-width:none;box-shadow:none}.pad{padding:0}}`;
+function buildEbook(items,title,by){const e=escapeHTML,tgl=new Date().toLocaleDateString("id-ID",{year:"numeric",month:"long"});
+const lbl=i=>'<b>'+e(i.kitab)+'</b>'+(i.bab?" · "+e(i.bab):"")+(i.halaman?" · Hal. "+e(i.halaman):"");
+const toc=items.map((i,n)=>'<li><a href="#k'+n+'">'+lbl(i)+'</a></li>').join("");
+const sec=(l,h)=>h?'<h3>'+l+'</h3>'+h:"";
+const body=items.map((i,n)=>'<section class="kajian" id="k'+n+'"><div class="meta">'+e(i.kitab)+(i.bab?" · "+e(i.bab):"")+'</div><h2>'+(i.halaman?"Halaman "+e(i.halaman):"Kajian "+(n+1))+'</h2><div class="orn">✦</div>'+sec("Teks Arab Berharakat",i.arabic?'<div class="ar">'+paragraphs(i.arabic,true)+'</div>':"")+sec("Terjemahan",i.translation?'<div class="tx">'+paragraphs(i.translation)+'</div>':"")+sec("Penjelasan Mendalam",i.explanation?'<div class="tx">'+paragraphs(i.explanation)+'</div>':"")+sec("Hikmah &amp; Penerapan",i.lessons?'<div class="tx">'+paragraphs(i.lessons)+'</div>':"")+(i.cautions?'<div class="cat">'+paragraphs(i.cautions)+'</div>':"")+'</section>').join("");
+return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(title)+'</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet"><style>'+EB_CSS+'</style></head><body><div class="bar"><span>Ebook siap. Klik Cetak, lalu pilih “Simpan sebagai PDF” dan aktifkan “Background graphics”.</span><button onclick="window.print()">Cetak / Simpan PDF</button></div><div class="book"><section class="cover"><div class="bsm">بِسْمِ اللَّهِ الرَّحْمٰنِ الرَّحِيْمِ</div><div class="orn">✦ ✦ ✦</div><div class="rule"></div><h1>'+e(title)+'</h1>'+(by?'<div class="by">'+e(by)+'</div>':"")+'<div class="ft">DISUSUN DENGAN BASHIROH · '+e(tgl.toUpperCase())+'</div></section><div class="pad"><section class="tocp"><h2>Daftar Isi</h2><div class="orn">✦ ✦ ✦</div><ol>'+toc+'</ol></section>'+body+'</div></div></body></html>'}
+$("ebGo").onclick=()=>{const base=libSel.size?libItems.filter(i=>libSel.has(i.id)):filtered();if(!base.length)return toast("Belum ada halaman untuk diekspor.");const items=sortItems(base),title=$("ebTitle").value.trim()||items[0].kitab||"Kajian Kitab",by=$("ebBy").value.trim();const w=window.open("","_blank");if(!w)return toast("Izinkan pop-up di browser untuk membuat ebook.");w.document.open();w.document.write(buildEbook(items,title,by));w.document.close()};
 </script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script></body></html>
