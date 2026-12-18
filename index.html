@@ -423,6 +423,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
  #libModal .lib-count{margin-top:7px}
 }
 
+/* Saat detail kajian dibuka, sembunyikan alat pencarian agar ruang baca lebih luas */
+#libModal.viewing .lib-tools,#libModal.viewing .lib-count{display:none!important}
+#libModal.viewing .lib-head{padding-bottom:10px}
+#libModal.viewing .lib-detail{padding:8px 4px 24px;border-bottom:0}
+#libModal.viewing .lib-detail .arabic{width:100%;max-width:none}
+#libModal.viewing .lib-detail .txt{width:100%;max-width:none}
+
 /* Filter kitab dan aksi ikon berada dalam satu baris */
 #libModal .lib-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;min-width:44px;padding:9px}
 #libModal .lib-icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -535,7 +542,7 @@ $("libSearch").oninput=renderLib;$("libFilter").onchange=renderLib;
 $("libAll").onclick=()=>{const items=filtered(),all=items.length&&items.every(i=>libSel.has(i.id));items.forEach(i=>all?libSel.delete(i.id):libSel.add(i.id));$("libAll").textContent=all?"Pilih semua":"Batal pilih";renderLib()};
 $("libList").addEventListener("change",e=>{const s=e.target.closest("[data-sel]");if(!s)return;s.checked?libSel.add(s.dataset.sel):libSel.delete(s.dataset.sel);updCount()});
 $("libList").addEventListener("click",async e=>{const v=e.target.closest("[data-view]"),d=e.target.closest("[data-del]");
-if(v){const it=libItems.find(x=>x.id===v.dataset.view),row=v.closest(".lib-item"),nx=row.nextElementSibling;if(nx&&nx.classList.contains("lib-detail")){nx.remove();v.textContent="Lihat";row.querySelector(".lib-main").hidden=false;return}const names={translation:"Terjemahan",explanation:"Penjelasan",lessons:"Hikmah & penerapan",cautions:"Catatan"};const det=document.createElement("div");det.className="lib-detail";det.innerHTML=(it.arabic?'<div class="arabic">'+paragraphs(it.arabic,true)+'</div>':"")+Object.keys(names).map(k=>it[k]?'<div class="lib-sub">'+names[k]+'</div><div class="txt">'+paragraphs(it[k])+'</div>':"").join("");row.after(det);row.querySelector(".lib-main").hidden=true;v.textContent="Tutup";return}
+if(v){const it=libItems.find(x=>x.id===v.dataset.view),row=v.closest(".lib-item"),nx=row.nextElementSibling;if(nx&&nx.classList.contains("lib-detail")){nx.remove();v.textContent="Lihat";$("libModal").classList.remove("viewing");return}const names={translation:"Terjemahan",explanation:"Penjelasan",lessons:"Hikmah & penerapan",cautions:"Catatan"};const det=document.createElement("div");det.className="lib-detail";det.innerHTML=(it.arabic?'<div class="arabic">'+paragraphs(it.arabic,true)+'</div>':"")+Object.keys(names).map(k=>it[k]?'<div class="lib-sub">'+names[k]+'</div><div class="txt">'+paragraphs(it[k])+'</div>':"").join("");row.after(det);$("libModal").classList.add("viewing");v.textContent="Tutup";return}
 if(d){if(!confirm("Hapus halaman ini dari Pustaka?"))return;const {error}=await sb.from(TBL).delete().eq("id",d.dataset.del);if(error)return toast(error.message);libItems=libItems.filter(x=>x.id!==d.dataset.del);libSel.delete(d.dataset.del);fillKitabList();renderLib();toast("Halaman dihapus.")}});
 $("libDelSel").onclick=async()=>{if(!libSel.size)return toast("Pilih halaman yang ingin dihapus.");if(!confirm("Hapus "+libSel.size+" halaman terpilih dari Pustaka?"))return;const ids=[...libSel];const {error}=await sb.from(TBL).delete().in("id",ids);if(error)return toast(error.message);libItems=libItems.filter(x=>!libSel.has(x.id));libSel.clear();fillKitabList();renderLib();toast("Halaman terpilih dihapus.")};
 
