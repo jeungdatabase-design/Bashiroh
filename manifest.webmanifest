@@ -10,7 +10,19 @@
   "orientation": "portrait",
   "background_color": "#efede4",
   "theme_color": "#14332b",
+  "prefer_related_applications": false,
   "icons": [
-    {"src":"/icons/bashiroh.jpg","sizes":"any","type":"image/jpeg","purpose":"any maskable"}
+    {
+      "src": "/icons/bashiroh-pwa.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/bashiroh.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
   ]
 }
